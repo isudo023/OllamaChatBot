@@ -1,0 +1,27 @@
+name: Test chatbot
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt pytest
+
+      - name: Install Ollama and download model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          timeout 60 sh -c 'until ollama list; do sleep 2; done'
+          ollama pull gemma2:2b
+
+      - name: Run test
+        run: pytest -v
