@@ -20,7 +20,8 @@ jobs:
       - name: Install Ollama and download model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
-          timeout 60 sh -c 'until ollama list; do sleep 2; done'
+          ollama serve > ollama.log 2>&1 &
+          timeout 60 sh -c 'until ollama list; do sleep 2; done' || { cat ollama.log; exit 1; }
           ollama pull gemma2:2b
 
       - name: Run test
