@@ -1,0 +1,6 @@
+streamlit
+langchain
+dotenv
+streamlit
+python-dotenv
+langchain-community
