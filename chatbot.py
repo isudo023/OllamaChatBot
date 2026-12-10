@@ -1,13 +1,20 @@
 import streamlit as st
 from dotenv import load_dotenv
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaLLM
+
 load_dotenv()
 
 st.title("Ollama Chatbot Demo Bot")
-input_text = st.text_input("Enter your query")
-model=Ollama(model='gemma2:2b')
+model = OllamaLLM(model="gemma2:2b")
 
-if input_text:
-    response=model.invoke(input_text)
-    st.write(response)
+with st.form("chat_form"):
+    input_text = st.text_input("Enter your query")
+    submitted = st.form_submit_button("Ask")
 
+if submitted and input_text:
+    try:
+        with st.spinner("Thinking..."):
+            response = model.invoke(input_text)
+        st.write(response)
+    except Exception as e:
+        st.error(f"Error: {e}")
